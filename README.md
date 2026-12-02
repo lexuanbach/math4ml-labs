@@ -54,7 +54,7 @@ python3 scripts/run_all.py
 python3 scripts/verify_labs.py
 ```
 
-`run_all.py` runs the 15 labs in textbook order then the logic-foundations, MDP and universal-approximation examples and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
+`run_all.py` runs the 15 labs in textbook order then the logic-foundations, Bayesian-network, MDP and universal-approximation examples and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
 
 `verify_labs.py` runs the chapter scripts in a temporary copy and checks 27 additional regression cases. It writes its report, results and figures under `build/validation/`. A nonzero exit signals failure. The appendix contains its own assertions and is exercised by `run_all.py`.
 
@@ -73,3 +73,7 @@ Chapter 15 includes sigmoid, nonpolynomial-activation and deep ReLU approximatio
 ## Grammar, semantics and fuzzy logic
 
 Chapter 2 now distinguishes grammar, model semantics, logical completeness and arithmetic incompleteness, and introduces fuzzy logic. Run `python3 code/logic_foundations.py` to parse propositional formulas, check valuations and finite first-order structures, and reproduce the fuzzy-rule example and membership plot. It saves `build/results/logic_foundations.json`. The plot uses the book's Latin Modern fonts and requires the TeX setup above. See the [Chapter 2 lab extension](labs/02-ch15.md#grammar-models-and-graded-rules). These finite checks do not prove the completeness or incompleteness theorems.
+
+## Bayesian inference and networks
+
+Chapter 10 includes sequential Bayesian updating, discrete hypothesis posteriors, DAG factorization, conditional independence and d-separation, explaining away, exact variable elimination, and beta learning of a CPT row. Run `python3 code/bayesian_networks.py` to reproduce the examples, numerical checks, and matching-font network plot. See the [Chapter 10 extension](labs/10-ch10.md#bayesian-inference-and-networks). The script checks a finite specified model; it does not establish causal validity.

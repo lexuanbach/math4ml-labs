@@ -42,3 +42,5 @@ Plot text and mathematical labels use the manuscript’s Latin Modern fonts via 
 `universal_approximation.py` constructs the Chapter 15 ReLU interpolants and checks the exact square-function errors, general uneven-knot interpolation, the sharp affine bound, and ramp integrals. It writes `build/results/universal_approximation.json` and the `approximation.pdf`/`.png` figure, using `lab_support.py` for the textbook's Latin Modern fonts.
 
 `logic_foundations.py` supplements Chapter 2 with a fully parenthesized propositional parser, recursive Boolean and finite first-order semantics, capture and countermodel checks, and a fuzzy rule calculation with boundary tests. It writes `build/results/logic_foundations.json` and `book/figures/ch15/fuzzy-membership.pdf`/`.png`, using the textbook's plot fonts.
+
+`bayesian_networks.py` supplements Chapter 10 with sequential Bayesian updating, a finite factor engine, exact enumeration, variable elimination, conditional-independence checks, impossible-evidence handling, and beta learning of a CPT row. It writes `build/results/bayesian_networks.json` and the `bayesian-network.pdf`/`.png` figure using the book fonts.
