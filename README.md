@@ -54,10 +54,14 @@ python3 scripts/run_all.py
 python3 scripts/verify_labs.py
 ```
 
-`run_all.py` runs the 15 labs in textbook order and then the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
+`run_all.py` runs the 15 labs in textbook order then the MDP example and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
 
 `verify_labs.py` runs the chapter scripts in a temporary copy and checks 27 additional regression cases. It writes its report, results and figures under `build/validation/`. A nonzero exit signals failure. The appendix contains its own assertions and is exercised by `run_all.py`.
 
 Randomized examples use explicit seeds. Chapter records include software versions, generator information and source hashes. Numerical checks illustrate and test finite examples; they do not prove the general claims in the textbook. Exact output bytes can differ across platforms and library versions.
 
 All datasets are deterministic toy examples or seeded synthetic samples. The scripts define their generation and train/validation/test splits; there are no external dataset files to obtain.
+
+## Markov decision processes
+
+Chapter 12 now includes finite discounted MDPs. Run `python3 code/mdp.py` to reproduce the battery example, evaluate all four deterministic policies, check the randomized policy, and solve for the optimal policy with value iteration. It saves `build/results/mdp.json`, including the Bellman residual and its certified value-error bound. This example needs NumPy and no TeX installation. See the [Chapter 12 lab](labs/12-ch16.md) for the task.

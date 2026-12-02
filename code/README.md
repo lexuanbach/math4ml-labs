@@ -36,3 +36,5 @@ All chapter scripts import the local `lab_support.py`; keep it beside the script
 Run `python3 scripts/verify_labs.py` from the repository root for all 15 chapter labs and 27 targeted regression checks. See the [root README](../README.md) for setup and chapter-order lab instructions.
 
 Plot text and mathematical labels use the manuscript’s Latin Modern fonts via `configure_plot_fonts()` in `lab_support.py`. Install `latex`, `dvipng` and the `lmodern`, `amsmath`, `amssymb`, `type1cm`, and `type1ec` TeX packages before generating figures.
+
+- `mdp.py`: Chapter 12’s battery MDP, exact policy evaluation, Bellman action values, value iteration with a residual certificate, and the two MDP exercise calculations. NumPy only; writes `build/results/mdp.json`.
