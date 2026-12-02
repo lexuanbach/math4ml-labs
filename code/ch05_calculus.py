@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Original scalar calculus examples, exact identities, and floating-point diagnostics."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 import json,math
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 ROOT=Path(__file__).resolve().parents[1]; FIG=ROOT/'book/figures/ch05'; OUT=ROOT/'build/results'
 FIG.mkdir(parents=True,exist_ok=True);OUT.mkdir(parents=True,exist_ok=True)
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})

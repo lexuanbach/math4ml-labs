@@ -17,6 +17,12 @@ python3 code/ch01_learning.py
 
 On Windows use `.venv\Scripts\activate` to activate the environment. GitHub's **Code → Download ZIP** is an alternative to cloning; extract it and open a terminal in the folder containing `code/` and `requirements.txt`.
 
+## Plot fonts
+
+Figures use LaTeX with T1 encoding and `lmodern`, matching the textbook's Latin Modern text and mathematics. Install a TeX distribution (for example, MacTeX, TeX Live, or MiKTeX) with `latex` and `dvipng` on PATH and the `lmodern`, `amsmath`, `amssymb`, `type1cm`, and `type1ec` packages. The latter is supplied by CM-Super. Matplotlib invokes these tools for figure text, including PNG exports. The scripts report missing tools instead of silently substituting another font. The first run is slower while labels are cached.
+
+`code/lab_support.py` defines the shared font settings; chapter-specific plot sizes and styles are kept in their scripts. No TeX installation is needed for the standalone NumPy appendix, which does not render figures.
+
 ## Labs in textbook order
 
 Script IDs are stable identifiers and differ from printed chapter numbers. The handouts preserve the textbook's tasks; numbered references point to the corresponding chapter in the textbook.
@@ -48,7 +54,7 @@ python3 scripts/run_all.py
 python3 scripts/verify_labs.py
 ```
 
-`run_all.py` runs the 15 labs in textbook order and then the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. You do not need LaTeX or the manuscript to run the labs.
+`run_all.py` runs the 15 labs in textbook order and then the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
 
 `verify_labs.py` runs the chapter scripts in a temporary copy and checks 27 additional regression cases. It writes its report, results and figures under `build/validation/`. A nonzero exit signals failure. The appendix contains its own assertions and is exercised by `run_all.py`.
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Original classification figures and numerical evidence; NumPy/Matplotlib only."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 from matplotlib.colors import ListedColormap
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'book/figures/ch12';OUT.mkdir(parents=True,exist_ok=True)
 RESULT=ROOT/'build/results';RESULT.mkdir(parents=True,exist_ok=True)

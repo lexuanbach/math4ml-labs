@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic optimization checks and seeded finite-data experiments."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 from time import perf_counter
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'book/figures/ch07';OUT.mkdir(parents=True,exist_ok=True)
 RESULTS=ROOT/'build/results';RESULTS.mkdir(parents=True,exist_ok=True)

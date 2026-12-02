@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Original multivariable-calculus examples and explicit backward-pass checks."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'book/figures/ch06'

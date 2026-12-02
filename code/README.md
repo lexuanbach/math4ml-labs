@@ -1,6 +1,6 @@
 # Computational examples
 
-Run scripts from the project root with Python 3, NumPy, and Matplotlib. Each chapter script writes a numerical evidence record to `build/results/` and original plot assets to `book/figures/`.
+Run scripts from the project root with Python 3, NumPy, Matplotlib, and the LaTeX figure-rendering tools documented in the root README. Each chapter script writes a numerical evidence record to `build/results/` and original plot assets to `book/figures/`.
 
 - `ch01_learning.py`: rental predictions, MSE, finite grid search, and unit conversion.
 - `ch15_logic.py`: exhaustive finite truth-table and quantifier checks.
@@ -34,3 +34,5 @@ The script ID is a stable source identifier, not necessarily the printed chapter
 All chapter scripts import the local `lab_support.py`; keep it beside the scripts. Each saved record includes Python/platform, installed NumPy/Matplotlib versions, the observed random-generator type when NumPy is loaded, floating-point conventions, and SHA-256 hashes of the script and helper. A seed identifies a run only together with its generator, code and draw order. These fields document the environment; they do not promise bit-for-bit equality across platforms.
 
 Run `python3 scripts/verify_labs.py` from the repository root for all 15 chapter labs and 27 targeted regression checks. See the [root README](../README.md) for setup and chapter-order lab instructions.
+
+Plot text and mathematical labels use the manuscript’s Latin Modern fonts via `configure_plot_fonts()` in `lab_support.py`. Install `latex`, `dvipng` and the `lmodern`, `amsmath`, `amssymb`, `type1cm`, and `type1ec` TeX packages before generating figures.

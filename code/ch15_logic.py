@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exhaustive checks for the finite logic examples in stable chapter ch15."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 from itertools import product
 import json
 ROOT=Path(__file__).resolve().parents[1]
@@ -65,6 +65,7 @@ def figure(relation=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    configure_plot_fonts()
     from matplotlib.patches import Rectangle
     fig,ax=plt.subplots(figsize=(5.5,3.3))
     for i in range(2):

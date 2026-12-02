@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """A checked dense-network backward pass and a reproducible binary capstone."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 from matplotlib.patches import FancyBboxPatch
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'book/figures/ch14';OUT.mkdir(parents=True,exist_ok=True)

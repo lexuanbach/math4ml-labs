@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Finite Markov identities, temporal moments, and chronological forecasting experiments."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 from itertools import product
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 from matplotlib.patches import Circle,FancyArrowPatch,Patch
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'book/figures/ch16';OUT.mkdir(parents=True,exist_ok=True);RESULTS=ROOT/'build/results';RESULTS.mkdir(parents=True,exist_ok=True)
 SEED=20261202;rng=np.random.default_rng(SEED)
@@ -86,7 +87,7 @@ fig.tight_layout();save(fig,'acf')
 # Exact averaging variance curves and direct covariance-matrix verification.
 ns=np.arange(1,501);fig,ax=plt.subplots(figsize=(7.2,3.5))
 for phi in [.8,0.,-.8]:
- values=np.array([meanvar(int(n),phi) for n in ns]);ax.loglog(ns,values,label=f'ρ(h) = ({phi:g})^h' if phi else 'Independent benchmark')
+ values=np.array([meanvar(int(n),phi) for n in ns]);ax.loglog(ns,values,label=rf'$\rho(h) = ({phi:g})^h$' if phi else 'Independent benchmark')
  n=20;C=phi**np.abs(np.arange(n)[:,None]-np.arange(n)[None,:]);close(C.sum()/n**2,meanvar(n,phi));assert np.linalg.eigvalsh(C).min()>0
 ax.set(xlabel='Consecutive observations n',ylabel='Variance of the sample mean');ax.legend(fontsize=9);fig.tight_layout();save(fig,'averaging')
 # Stationary Gaussian ensemble checks: average variation across independent paths.
@@ -127,7 +128,7 @@ coverage=np.mean(np.abs(future-means)<=1.959964*np.sqrt(vars),axis=0);assert np.
 rw_future=x0+np.cumsum(rng.normal(0,sig,size=(8,20)),axis=1)
 fig,axes=plt.subplots(1,2,figsize=(7.6,3.5))
 for ax,pred,v,paths,title in [(axes[0],means,vars,future[:8],'AR(1): mean reversion'),(axes[1],np.full(20,x0),sig**2*hs,rw_future,'Random walk')]:
- g=np.arange(21);m=np.r_[x0,pred];sd=np.sqrt(np.r_[0,v]);ax.fill_between(g,m-1.959964*sd,m+1.959964*sd,color='#dce9f2',label='95% pointwise interval')
+ g=np.arange(21);m=np.r_[x0,pred];sd=np.sqrt(np.r_[0,v]);ax.fill_between(g,m-1.959964*sd,m+1.959964*sd,color='#dce9f2',label=r'95\% pointwise interval')
  for path in paths:ax.plot(g,np.r_[x0,path],color='#739ab3',lw=.65,alpha=.55)
  ax.plot(g,m,color='#175f91',lw=2,label='Conditional mean');ax.scatter([0],[x0],color='black',s=20,zorder=5);ax.set(xlabel='Forecast horizon',ylabel='Future value',title=title)
 axes[0].legend(fontsize=8,loc='upper left',bbox_to_anchor=(0,-.20),ncol=2);fig.tight_layout();save(fig,'forecast')

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Regression identities, solver diagnostics, and disclosed synthetic experiments."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 import json
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'book/figures/ch11';OUT.mkdir(parents=True,exist_ok=True)
 RESULTS=ROOT/'build/results';RESULTS.mkdir(parents=True,exist_ok=True)
@@ -58,8 +59,8 @@ for i in range(5):
 close(loo,e/(1-np.diag(H)))
 grid=np.linspace(-2.5,2.5,400);mu=2+1.2*grid;sem=np.sqrt(.2+grid**2/10);sep=np.sqrt(1+.2+grid**2/10)
 fig,ax=plt.subplots(1,2,figsize=(7.6,3.6))
-ax[0].fill_between(grid,mu-1.959964*sep,mu+1.959964*sep,color='#d7e5ef',label='95% prediction interval')
-ax[0].fill_between(grid,mu-1.959964*sem,mu+1.959964*sem,color='#87b5d3',label='95% mean interval')
+ax[0].fill_between(grid,mu-1.959964*sep,mu+1.959964*sep,color='#d7e5ef',label=r'95\% prediction interval')
+ax[0].fill_between(grid,mu-1.959964*sem,mu+1.959964*sem,color='#87b5d3',label=r'95\% mean interval')
 ax[0].plot(grid,mu,color='#175f91',label='OLS line');ax[0].scatter(t,y,c='black',zorder=4);ax[0].set(xlabel='Centered input t',ylabel='Response y',title='Known noise σ = 1')
 ax[0].legend(fontsize=8.5,loc='upper left');ax[1].axhline(0,color='gray',lw=.8);ax[1].vlines(t,0,e,color='#175f91');ax[1].scatter(t,e,color='#175f91');ax[1].set(xlabel='Centered input t',ylabel='Residual y − fitted y',title='OLS residuals')
 fig.tight_layout();save(fig,'calibration')

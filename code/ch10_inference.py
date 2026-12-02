@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finite-sample inference checks, exact coverage, and seeded evaluation experiments."""
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 from itertools import product
 from math import comb, exp, log, sqrt, pi, lgamma, ceil
 from statistics import NormalDist
@@ -10,6 +10,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'book/figures/ch10';OUT.mkdir(parents=True,exist_ok=True)
 RESULTS=ROOT/'build/results';RESULTS.mkdir(parents=True,exist_ok=True)

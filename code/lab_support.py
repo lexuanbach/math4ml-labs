@@ -20,3 +20,38 @@ def with_environment(record, script):
         'provenance_helper_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'floating_point': 'NumPy float64 / Python binary64 float; platform math library for math.exp',
     }}
+
+
+def configure_plot_fonts():
+    """Use the manuscript's T1 Latin Modern text and math through LaTeX.
+
+    Requires latex, dvipng, and the lmodern/type1cm/type1ec TeX packages.
+    No silent font fallback: missing tools should be fixed before rendering.
+    """
+    import shutil
+    import matplotlib as mpl
+    missing = [name for name in ('latex', 'dvipng') if shutil.which(name) is None]
+    if missing:
+        raise RuntimeError('Book-font rendering requires ' + ', '.join(missing)
+                           + '; install the TeX dependencies in README.md.')
+    mpl.rcParams.update({
+        'font.family': 'serif',
+        'font.serif': ['Computer Modern Roman'],
+        'text.usetex': True,
+        'text.latex.preamble': r"""
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{{}^2}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{{}_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_2}}
+""",
+    })

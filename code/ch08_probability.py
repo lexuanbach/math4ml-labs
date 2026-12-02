@@ -5,7 +5,7 @@ Run from the project root with Python 3, NumPy, and Matplotlib. Simulations
 illustrate distributional claims; they are not proofs of the LLN or CLT.
 """
 from pathlib import Path
-from lab_support import with_environment
+from lab_support import with_environment, configure_plot_fonts
 from itertools import combinations, product
 from math import comb, erf, erfc, exp, factorial, sqrt, pi
 import json
@@ -13,6 +13,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+configure_plot_fonts()
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'book/figures/ch08'
