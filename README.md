@@ -77,3 +77,7 @@ Chapter 2 now distinguishes grammar, model semantics, logical completeness and a
 ## Bayesian inference and networks
 
 Chapter 10 includes sequential Bayesian updating, discrete hypothesis posteriors, DAG factorization, conditional independence and d-separation, explaining away, exact variable elimination, and beta learning of a CPT row. Run `python3 code/bayesian_networks.py` to reproduce the examples, numerical checks, and matching-font network plot. See the [Chapter 10 extension](labs/10-ch10.md#bayesian-inference-and-networks). The script checks a finite specified model; it does not establish causal validity.
+
+## PAC learning, VC dimension and dimensionality
+
+Chapter 10 now covers realizable and agnostic PAC learnability, shattering and VC dimension, finite-class bounds, neighborhood sparsity, and squared-distance concentration. Run `python3 code/learning_theory.py` to reproduce the exact finite examples and the seeded simulations. See the [Chapter 10 learning-theory lab](labs/10-ch10.md#capacity-and-high-dimensional-geometry). Both figures use the textbook's Latin Modern fonts and require the TeX setup above.
