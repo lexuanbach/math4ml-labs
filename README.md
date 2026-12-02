@@ -54,7 +54,7 @@ python3 scripts/run_all.py
 python3 scripts/verify_labs.py
 ```
 
-`run_all.py` runs the 15 labs in textbook order then the logic-foundations, Bayesian-network, MDP and universal-approximation examples and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
+`run_all.py` runs the 15 labs in textbook order then the logic-foundations, Bayesian-network, learning-theory, MDP, universal-approximation and geometric examples, and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
 
 `verify_labs.py` runs the chapter scripts in a temporary copy and checks 27 additional regression cases. It writes its report, results and figures under `build/validation/`. A nonzero exit signals failure. The appendix contains its own assertions and is exercised by `run_all.py`.
 
@@ -81,3 +81,7 @@ Chapter 10 includes sequential Bayesian updating, discrete hypothesis posteriors
 ## PAC learning, VC dimension and dimensionality
 
 Chapter 10 now covers realizable and agnostic PAC learnability, shattering and VC dimension, finite-class bounds, neighborhood sparsity, and squared-distance concentration. Run `python3 code/learning_theory.py` to reproduce the exact finite examples and the seeded simulations. See the [Chapter 10 learning-theory lab](labs/10-ch10.md#capacity-and-high-dimensional-geometry). Both figures use the textbook's Latin Modern fonts and require the TeX setup above.
+
+## Additional geometry and numerical examples
+
+Run `python3 code/audit_geometry.py` for the logic parse tree, least-squares response-space projection, and eigenvector diagrams. The script also checks the non-diagonal SVD, Cholesky factorization, three-state stationary distribution, Newton steps, and a classical Gram-Schmidt versus Householder QR comparison. It uses the textbook’s Latin Modern fonts and writes `build/results/audit_geometry.json`.

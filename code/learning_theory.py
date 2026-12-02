@@ -163,7 +163,8 @@ def run():
     axes[0].semilogy(dims, .2**dims,color='#327895',lw=2)
     axes[0].set(xlabel='Dimension $d$',ylabel=r'Neighborhood mass $0.2^d$',
                 title='Fixed side length $0.2$')
-    axes[1].plot(dimensions,[s['theoretical_squared_distance_cv'] for s in simulation],
+    dense_dims = np.linspace(min(dimensions), max(dimensions), 800)
+    axes[1].plot(dense_dims,np.sqrt(7/(5*dense_dims)),
                  color='#327895',label=r'Exact $\sqrt{7/(5d)}$')
     axes[1].scatter(dimensions,[s['empirical_squared_distance_cv'] for s in simulation],
                     color='#a84b28',s=30,marker='x',label='20,000 independent pairs',zorder=3)

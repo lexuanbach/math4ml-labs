@@ -96,9 +96,10 @@ def main():
  fig,ax=plt.subplots(1,2,figsize=(9,3.4))
  for a,data,title in [(ax[0],A,'Original units'),(ax[1],A*np.array([1,10]),'Second feature multiplied by 10')]:
   cc=data.T@data/len(data);vv,ee=np.linalg.eigh(cc);d=ee[:,-1]*np.sqrt(vv[-1])*1.25
-  a.scatter(data[:,0],data[:,1],c=blue,s=45);a.plot([-d[0],d[0]],[-d[1],d[1]],c=orange,label='first principal direction');a.set(xlabel='feature 1',ylabel='feature 2',aspect='equal',title=title);a.legend(fontsize=8,loc='upper left')
+  a.scatter(data[:,0],data[:,1],c=blue,s=45);a.plot([-d[0],d[0]],[-d[1],d[1]],c=orange,label='first principal direction');a.set(xlabel='feature 1',ylabel='feature 2',aspect='equal',title=title)
   limit=4 if a is ax[0] else 35;a.set(xlim=(-limit,limit),ylim=(-limit,limit));a.set_xticks([-3,0,3] if a is ax[0] else [-30,0,30])
- fig.tight_layout();save(fig,'scaling')
+ fig.legend(*ax[0].get_legend_handles_labels(),loc='lower center',frameon=False,fontsize=8)
+ fig.tight_layout(rect=(0,.08,1,1));save(fig,'scaling')
  fig,ax=plt.subplots(1,2,figsize=(9,3.5))
  ax[0].plot([-3.4,3.4],[-3.4,3.4],c=orange,lw=1);ax[0].scatter(A[:,0],A[:,1],c=blue,label='observations');ax[0].scatter(recon[:,0],recon[:,1],marker='s',c=orange,label='reconstructions')
  for a,b in zip(A,recon):ax[0].plot([a[0],b[0]],[a[1],b[1]],c='0.45',ls='--')

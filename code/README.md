@@ -48,3 +48,5 @@ Plot text and mathematical labels use the manuscript’s Latin Modern fonts via 
 `bayesian_networks.py` supplements Chapter 10 with sequential Bayesian updating, a finite factor engine, exact enumeration, variable elimination, conditional-independence checks, impossible-evidence handling, and beta learning of a CPT row. It writes `build/results/bayesian_networks.json` and the `bayesian-network.pdf`/`.png` figure using the book fonts.
 
 `learning_theory.py` supplements Chapter 10 with threshold/interval label patterns, exact enumeration of 5,460 training samples, realizable and agnostic PAC sample budgets, neighborhood occupancy, rational distance moments, and seeded distance simulations. It writes `build/results/learning_theory.json` and matching-font `shattering` and `dimensionality` figures. These checks illustrate finite examples, not the general VC theorem.
+
+`audit_geometry.py` generates the logic parse tree, response-space projection and eigenvector diagrams. It also checks the added SVD, Cholesky, stationary-distribution, Newton and QR examples. Run it from the repository root. Results are saved in `build/results/audit_geometry.json`.
