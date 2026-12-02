@@ -170,7 +170,7 @@ for i,center in enumerate(means[:60]):
     color='#3f7c9e' if abs(center-10)<=z*2/5 else '#d97732'
     ax[0].plot([center-z*2/5,center+z*2/5],[i,i],color=color,lw=1)
 ax[0].axvline(10,color='.25',lw=1)
-ax[0].set(xlabel='Interval for the mean',ylabel='Repeated sample',title='60 Gaussian intervals; true mean 10')
+ax[0].set(xlabel='Interval for the mean',ylabel='Repeated sample',title='60 Gaussian intervals\nTrue mean 10')
 for name,color in [('Wald','#d97732'),('Wilson','#3f7c9e')]:
     ax[1].plot(np.linspace(.001,.999,500),coverage[name],color=color,label=name,lw=1)
 ax[1].axhline(.95,color='.3',ls='--',lw=1,label='Nominal 0.95')

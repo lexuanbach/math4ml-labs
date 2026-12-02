@@ -119,6 +119,7 @@ def main():
                              'residual_norm':float(np.linalg.norm(altered-A@sol)),
                              'baseline_coefficients':base_sol.tolist(),'baseline_numerical_error':float(np.linalg.norm(base_sol-[1,1])),
                              'computed_coefficient_change':float(np.linalg.norm(sol-base_sol)),
+                             'computed_prediction_change':float(np.linalg.norm(A@sol-A@base_sol)),
                              'error_from_ideal_perturbed_coefficients':float(np.linalg.norm(sol-exact_perturbed)),**diagnostics}
             except np.linalg.LinAlgError as err:
                 row[method]={'failure':str(err)}
@@ -127,8 +128,8 @@ def main():
     fig,axes=plt.subplots(1,2,figsize=(7.2,3.2))
     epsilons=[row['epsilon'] for row in rows]
     axes[0].loglog(epsilons,[row['theoretical_coefficient_change'] for row in rows],'k--',label='Exact-arithmetic change')
-    axes[0].loglog(epsilons,[row['qr']['coefficient_error_from_base'] for row in rows],'o',color='#176b8a',label='QR result')
-    axes[1].loglog(epsilons,[row['qr']['prediction_error_from_base'] for row in rows],'s-',color='#176b8a',label='Prediction change')
+    axes[0].loglog(epsilons,[row['qr']['computed_coefficient_change'] for row in rows],'o',color='#176b8a',label='QR result')
+    axes[1].loglog(epsilons,[row['qr']['computed_prediction_change'] for row in rows],'s-',color='#176b8a',label='Prediction change')
     axes[1].loglog(epsilons,[row['response_change'] for row in rows],'k--',label='Response change')
     for ax in axes:
         ax.invert_xaxis();ax.set_xlabel('Column difference scale, epsilon');ax.legend(fontsize=8,frameon=False)

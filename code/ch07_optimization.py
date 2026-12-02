@@ -107,7 +107,7 @@ budget=12000;batch_results={}
 for name,size in [('full',n),('batch8',8),('single',1)]:
     rng=np.random.default_rng(20261202);w=np.zeros(2);records=[];processed=0;updates=0
     def record():return {'observations_processed':processed,'updates':updates,'loss':data_loss(w),'gradient_norm':float(np.linalg.norm(data_grad(w))),'parameter_distance':float(np.linalg.norm(w-wstar))}
-    records.append(record());tic=perf_counter()
+    tic=perf_counter();records.append(record())
     while processed<budget:
         if name=='full':g=data_grad(w)
         else:

@@ -155,7 +155,7 @@ def run():
         ax.set_yticks(range(len(labelings)),[''.join(map(str,y)) for y in labelings])
         ax.tick_params(length=0)
         ax.spines[:].set_visible(False)
-    fig.supxlabel('Ordered inputs; filled circles denote label 1',fontsize=11)
+    fig.supxlabel('Ordered inputs. Filled circles denote label 1',fontsize=11)
     for ext in ['pdf','png']:fig.savefig(folder/f'shattering.{ext}',dpi=180)
     plt.close(fig)
     fig, axes = plt.subplots(1,2,figsize=(8.3,3.3),constrained_layout=True)

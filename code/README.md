@@ -1,5 +1,7 @@
 # Computational examples
 
+Public companion repository: [https://github.com/lexuanbach/math4ml-labs](https://github.com/lexuanbach/math4ml-labs).
+
 Run scripts from the project root with Python 3, NumPy, Matplotlib, and the LaTeX figure-rendering tools documented in the root README. Each chapter script writes a numerical evidence record to `build/results/` and original plot assets to `book/figures/`.
 
 - `ch01_learning.py`: rental predictions, MSE, finite grid search, and unit conversion.

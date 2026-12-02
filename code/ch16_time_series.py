@@ -151,7 +151,7 @@ if selected==1:close(forecast(model,series[:451],1)[0],model['coef'][0]+model['c
 # Temporal schematic, using inclusive integer observations and explicit targets.
 fig,ax=plt.subplots(figsize=(7.4,3.8));blue='#9dbdd2';orange='#e9a46b'
 for j,origin in enumerate([299,349,399,449]):
- y=3-j;ax.broken_barh([(-.5,origin+1)],(y-.22,.44),facecolors=blue);ax.broken_barh([(origin+.5,10)],(y-.22,.44),facecolors=orange);ax.plot([origin+.5,origin+.5],[y-.31,y+.31],color='black',lw=1);ax.text(origin+17,y,f'Targets {origin+1}–{origin+10}',va='center',fontsize=8.5)
+ y=3-j;ax.broken_barh([(-.5,origin+1)],(y-.22,.44),facecolors=blue);ax.broken_barh([(origin+.5,10)],(y-.22,.44),facecolors=orange);ax.plot([origin+.5,origin+.5],[y-.31,y+.31],color='black',lw=1);ax.text(origin+17,y,f'Targets {origin+1} to {origin+10}',va='center',fontsize=8.5)
 ax.set(xlim=(-5,600),ylim=(-.5,3.7),yticks=[3,2,1,0],yticklabels=['Origin 299','Origin 349','Origin 399','Origin 449'],xlabel='Time index',title='Expanding-window fits and ten-step forecast targets')
 ax.legend(handles=[Patch(color=blue,label='Available fitting observations'),Patch(color=orange,label='Future targets')],loc='upper left',bbox_to_anchor=(0,-.22),ncol=2,fontsize=8.5);fig.tight_layout();save(fig,'evaluation')
 # Additional exercise identities.

@@ -121,7 +121,7 @@ def main():
   box(ax,xpos,1.8,val,1.7,.6);ax.text(xpos,.45,grad,ha='center',fontsize=9,color=orange)
  for x1,x2 in zip([.3,2.5,4.8,7.0],[2.5,4.8,7.0,9.0]):
   arrow(ax,(x1+.88,1.8),(x2-.88,1.8));arrow(ax,(x2-.45,.95),(x1+.45,.95),color=orange)
- ax.text(4.5,2.65,'Forward values above; loss sensitivities flow backward below',ha='center');ax.text(4.5,-.4,'Parameter gradients: $\\nabla_W\\ell=\\delta x^T$, $\\nabla_b\\ell=\\delta$, $\\nabla_v\\ell=(p-y)h$',ha='center')
+ ax.text(4.5,2.65,'Forward values above. Loss sensitivities flow backward below',ha='center');ax.text(4.5,-.4,'Parameter gradients: $\\nabla_W\\ell=\\delta x^T$, $\\nabla_b\\ell=\\delta$, $\\nabla_v\\ell=(p-y)h$',ha='center')
  fig.tight_layout();save(fig,'backward')
  grid=np.linspace(-6,6,500);sig=sigmoid(grid);tanh=np.tanh(grid)
  fig,ax=plt.subplots(1,2,figsize=(9,3.4))

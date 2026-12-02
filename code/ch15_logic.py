@@ -77,7 +77,7 @@ def figure(relation=None):
            yticks=[.5,1.5],yticklabels=['Example 2','Example 1'])
     ax.tick_params(length=0);ax.set_aspect('equal')
     rowwise,shared=relation_properties(relation)
-    ax.set_title(f'Witness in every row: {rowwise}; shared witness: {shared}',fontsize=10,pad=15)
+    ax.set_title(f'Witness in every row: {rowwise}\nShared witness: {shared}',fontsize=10,pad=15)
     fig.tight_layout();dest=ROOT/'book/figures/ch15';dest.mkdir(parents=True,exist_ok=True)
     fig.savefig(dest/'witnesses.pdf',metadata={'CreationDate':None});fig.savefig(dest/'witnesses.png',dpi=160)
     plt.close(fig)
