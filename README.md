@@ -54,7 +54,7 @@ python3 scripts/run_all.py
 python3 scripts/verify_labs.py
 ```
 
-`run_all.py` runs the 15 labs in textbook order then the MDP and universal-approximation examples and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
+`run_all.py` runs the 15 labs in textbook order then the logic-foundations, MDP and universal-approximation examples and the appendix. Scripts write numerical JSON records to `build/results/` and figures to `book/figures/`; these folders are created automatically. Keep `code/lab_support.py` beside the scripts. The manuscript is not required; figure rendering requires the TeX setup above.
 
 `verify_labs.py` runs the chapter scripts in a temporary copy and checks 27 additional regression cases. It writes its report, results and figures under `build/validation/`. A nonzero exit signals failure. The appendix contains its own assertions and is exercised by `run_all.py`.
 
@@ -69,3 +69,7 @@ Chapter 12 now includes finite discounted MDPs. Run `python3 code/mdp.py` to rep
 ## Universal approximation
 
 Chapter 15 includes sigmoid, nonpolynomial-activation and deep ReLU approximation theorems, plus vector-output and integral-error variants. Run `python3 code/universal_approximation.py` to construct ReLU interpolants without training, check exact errors for the square function, and compare integral and uniform errors for a step approximation. The script saves `build/results/universal_approximation.json` and `book/figures/ch14/approximation.pdf`/`.png` using the textbook's fonts. It requires the TeX setup above. See [Part D of the Chapter 15 lab](labs/15-ch14.md#part-d-construct-an-approximation-before-training).
+
+## Grammar, semantics and fuzzy logic
+
+Chapter 2 now distinguishes grammar, model semantics, logical completeness and arithmetic incompleteness, and introduces fuzzy logic. Run `python3 code/logic_foundations.py` to parse propositional formulas, check valuations and finite first-order structures, and reproduce the fuzzy-rule example and membership plot. It saves `build/results/logic_foundations.json`. The plot uses the book's Latin Modern fonts and requires the TeX setup above. See the [Chapter 2 lab extension](labs/02-ch15.md#grammar-models-and-graded-rules). These finite checks do not prove the completeness or incompleteness theorems.
