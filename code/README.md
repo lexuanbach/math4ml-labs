@@ -1,0 +1,36 @@
+# Computational examples
+
+Run scripts from the project root with Python 3, NumPy, and Matplotlib. Each chapter script writes a numerical evidence record to `build/results/` and original plot assets to `book/figures/`.
+
+- `ch01_learning.py`: rental predictions, MSE, finite grid search, and unit conversion.
+- `ch15_logic.py`: exhaustive finite truth-table and quantifier checks.
+- `ch02_geometry.py`: projections, norms, similarity, and scaling.
+- `ch03_systems.py`: QR least squares and nearly dependent columns.
+- `ch04_spectral.py`: eigenpairs, image reconstruction, SVD errors, and pseudoinverse sensitivity.
+- `ch05_calculus.py`: derivatives, scalar gradient steps, quadrature, Taylor bounds, and finite-difference error.
+
+- `ch06_gradients.py`: partial derivatives, Jacobians, Hessians, an explicit backward pass, and gradient diagnostics.
+
+- `ch07_optimization.py`: exact descent recurrences, backtracking, conditioning, sampled batches, penalties, and projections.
+
+- `ch08_probability.py`: conditional probabilities, distributions, moments, covariance, Gaussian transformations, repeated sampling, and exact finite-batch variance.
+
+- `ch10_inference.py`: estimation risk, likelihood and posterior calculations, exact/seeded interval coverage, bootstrap enumeration, and selection optimism.
+
+- `ch11_regression.py`: OLS uncertainty, polynomial features, ridge solvers, lasso optimality, residual diagnostics, and a complete synthetic evaluation pipeline.
+
+- `ch16_time_series.py`: Markov transitions and absorption, stationary moments and averaging, autoregression, forecast coverage, and chronological evaluation.
+
+- `ch12_classification.py`: stable logistic/softmax losses, analytic derivative checks, finite information identities, classification metrics, and a separate-sample calibration experiment.
+
+- `ch13_unsupervised.py`: centered PCA and reconstruction, scaling, k-means fixed points and restarts, Gaussian-mixture EM, and independent density evaluation.
+
+- `ch14_neural_networks.py`: checked dense-network backpropagation, initialization and symmetry examples, and an independently evaluated nonlinear classification capstone with strong baselines.
+
+The script ID is a stable source identifier, not necessarily the printed chapter number. Randomized checks and simulations use fixed seeds; finite examples and many algebraic checks are deterministic. Numerical experiments illustrate identities and check examples; general claims are proved in the manuscript or explicitly identified as cited results stated without proof.
+
+- `appendix_numpy.py`: executable Appendix B examples, including shapes, broadcasting, copies, solvers, training transformations, stable losses, and finite-difference checks. Writes `build/results/appendix-numpy.json` without generating figures.
+
+All chapter scripts import the local `lab_support.py`; keep it beside the scripts. Each saved record includes Python/platform, installed NumPy/Matplotlib versions, the observed random-generator type when NumPy is loaded, floating-point conventions, and SHA-256 hashes of the script and helper. A seed identifies a run only together with its generator, code and draw order. These fields document the environment; they do not promise bit-for-bit equality across platforms.
+
+Run `python3 scripts/verify_labs.py` from the repository root for all 15 chapter labs and 27 targeted regression checks. See the [root README](../README.md) for setup and chapter-order lab instructions.

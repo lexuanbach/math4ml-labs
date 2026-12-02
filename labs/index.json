@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": 1,
+    "id": "ch01",
+    "title": "Mathematical Language and Learning from Data",
+    "script": "code/ch01_learning.py",
+    "handout": "labs/01-ch01.md"
+  },
+  {
+    "chapter": 2,
+    "id": "ch15",
+    "title": "Logic, Quantifiers, and Mathematical Proof",
+    "script": "code/ch15_logic.py",
+    "handout": "labs/02-ch15.md"
+  },
+  {
+    "chapter": 3,
+    "id": "ch02",
+    "title": "Vectors, Geometry, and Similarity",
+    "script": "code/ch02_geometry.py",
+    "handout": "labs/03-ch02.md"
+  },
+  {
+    "chapter": 4,
+    "id": "ch03",
+    "title": "Matrices, Linear Systems, and Least Squares",
+    "script": "code/ch03_systems.py",
+    "handout": "labs/04-ch03.md"
+  },
+  {
+    "chapter": 5,
+    "id": "ch04",
+    "title": "Eigenvalues, Singular Values, and Low-Rank Structure",
+    "script": "code/ch04_spectral.py",
+    "handout": "labs/05-ch04.md"
+  },
+  {
+    "chapter": 6,
+    "id": "ch05",
+    "title": "Calculus for Change and Approximation",
+    "script": "code/ch05_calculus.py",
+    "handout": "labs/06-ch05.md"
+  },
+  {
+    "chapter": 7,
+    "id": "ch06",
+    "title": "Multivariable Calculus and Matrix Derivatives",
+    "script": "code/ch06_gradients.py",
+    "handout": "labs/07-ch06.md"
+  },
+  {
+    "chapter": 8,
+    "id": "ch07",
+    "title": "Optimization for Learning",
+    "script": "code/ch07_optimization.py",
+    "handout": "labs/08-ch07.md"
+  },
+  {
+    "chapter": 9,
+    "id": "ch08",
+    "title": "Probability, Random Variables, and Distributions",
+    "script": "code/ch08_probability.py",
+    "handout": "labs/09-ch08.md"
+  },
+  {
+    "chapter": 10,
+    "id": "ch10",
+    "title": "Statistical Inference and Generalization",
+    "script": "code/ch10_inference.py",
+    "handout": "labs/10-ch10.md"
+  },
+  {
+    "chapter": 11,
+    "id": "ch11",
+    "title": "Linear Regression and Regularization",
+    "script": "code/ch11_regression.py",
+    "handout": "labs/11-ch11.md"
+  },
+  {
+    "chapter": 12,
+    "id": "ch16",
+    "title": "Stochastic Processes and Time Series",
+    "script": "code/ch16_time_series.py",
+    "handout": "labs/12-ch16.md"
+  },
+  {
+    "chapter": 13,
+    "id": "ch12",
+    "title": "Classification, Likelihood, and Information",
+    "script": "code/ch12_classification.py",
+    "handout": "labs/13-ch12.md"
+  },
+  {
+    "chapter": 14,
+    "id": "ch13",
+    "title": "PCA, Clustering, and Latent Structure",
+    "script": "code/ch13_unsupervised.py",
+    "handout": "labs/14-ch13.md"
+  },
+  {
+    "chapter": 15,
+    "id": "ch14",
+    "title": "Neural Networks and an Integrated Learning Project",
+    "script": "code/ch14_neural_networks.py",
+    "handout": "labs/15-ch14.md"
+  }
+]
