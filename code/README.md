@@ -38,3 +38,5 @@ Run `python3 scripts/verify_labs.py` from the repository root for all 15 chapter
 Plot text and mathematical labels use the manuscript’s Latin Modern fonts via `configure_plot_fonts()` in `lab_support.py`. Install `latex`, `dvipng` and the `lmodern`, `amsmath`, `amssymb`, `type1cm`, and `type1ec` TeX packages before generating figures.
 
 - `mdp.py`: Chapter 12’s battery MDP, exact policy evaluation, Bellman action values, value iteration with a residual certificate, and the two MDP exercise calculations. NumPy only; writes `build/results/mdp.json`.
+
+`universal_approximation.py` constructs the Chapter 15 ReLU interpolants and checks the exact square-function errors, general uneven-knot interpolation, the sharp affine bound, and ramp integrals. It writes `build/results/universal_approximation.json` and the `approximation.pdf`/`.png` figure, using `lab_support.py` for the textbook's Latin Modern fonts.
